@@ -35,6 +35,15 @@ var projects = {
     tags: ['Python', 'FastAPI', 'MySQL', 'SQL', 'pytest'],
     github: 'https://github.com/samcraw1/Payment-Reconciliation-API'
   },
+  'nba-scoring-predictor': {
+    name: 'NBA-Project',
+    title: 'NBA Player Scoring Predictor',
+    summary: 'Logistic regression that predicts a 20-point game from earlier-game averages, with a Streamlit app.',
+    category: 'ai',
+    featured: true,
+    tags: ['Python', 'pandas', 'scikit-learn', 'Jupyter', 'Streamlit', 'machine learning'],
+    github: 'https://github.com/samcraw1/NBA-Project/tree/claude/peaceful-archimedes-ng4zcp/nba-scoring-predictor'
+  },
   'unioncase-migration': {
     name: 'unioncase-aws-migration',
     title: 'UnionCase — AWS Migration',

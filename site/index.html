@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sam Crawford | Data pipelines and APIs with Python, SQL, and AWS</title>
-  <meta name="description" content="Sam Crawford builds data pipelines and APIs with Python, SQL, and AWS. Featured: an NBA analytics pipeline on RDS, S3, and Athena; a weekly NFL receiver rankings pipeline; and a payment reconciliation API.">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <meta name="description" content="Sam Crawford builds data pipelines and APIs with Python, SQL, and AWS. Featured: an NBA analytics pipeline on RDS, S3, and Athena; a weekly NFL receiver rankings pipeline; a payment reconciliation API, and an NBA scoring predictor built with scikit-learn.">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
 
@@ -48,7 +48,7 @@
     <section id="work" class="section wrap" aria-labelledby="work-title">
       <div class="section-head">
         <h2 id="work-title">Selected work</h2>
-        <p class="section-note">Three data projects, in the order I&rsquo;d walk you through them.</p>
+        <p class="section-note">Four data projects, in the order I&rsquo;d walk you through them.</p>
       </div>
 
       <!-- 01 NBA -->
@@ -163,6 +163,50 @@
           <a class="repo-link" href="https://github.com/samcraw1/Payment-Reconciliation-API" target="_blank" rel="noopener">View Payment-Reconciliation-API on GitHub <span aria-hidden="true">&#8599;</span></a>
         </div>
       </article>
+
+      <!-- 04 NBA scoring predictor -->
+      <article class="feature" id="nba-scoring-predictor" aria-labelledby="nba-ml-title">
+        <div class="feature-index">
+          <span class="feature-num">04</span>
+          <span class="feature-kind">Machine learning</span>
+        </div>
+        <div class="feature-main">
+          <h3 id="nba-ml-title" class="feature-title">NBA Player Scoring Predictor</h3>
+          <p class="feature-outcome">Predicts whether a player will score more than 20 points in their next game, using a logistic regression on their averages from earlier games only.</p>
+
+          <h4 class="feature-sub">Approach</h4>
+          <ol class="steps">
+            <li><strong>Data.</strong> The real dataset is built read-only from the NBA pipeline&rsquo;s processed 2025-26 game logs: 200 player-games from players with at least five earlier games, sorted by date. A seeded synthetic set with the same eight columns lets everything run anywhere, and the two are never mixed.</li>
+            <li><strong>No leakage.</strong> Every average uses only games before the one being predicted, with <code>groupby(&quot;player_id&quot;)</code> and <code>shift(1).expanding().mean()</code>.</li>
+            <li><strong>Explore and engineer.</strong> A pandas and matplotlib notebook covers the distributions and class balance, and adds points per minute and points per shot attempt, filling zero denominators with the median.</li>
+            <li><strong>Train.</strong> scikit-learn <code>LogisticRegression</code> on average points and average field goal attempts, with a 75/25 split. Real data splits by date so the model never trains on the future. One prediction is checked by hand, from the weights through the sigmoid, against <code>predict_proba</code>.</li>
+            <li><strong>Evaluate.</strong> Accuracy, precision, recall, F1 and a confusion matrix, compared with a baseline that always guesses the majority class.</li>
+            <li><strong>Serve.</strong> A Streamlit app takes a player&rsquo;s averages and shows the predicted class and both probabilities, with a banner saying which dataset trained it.</li>
+          </ol>
+
+          <h4 class="feature-sub">Results on the synthetic test set</h4>
+          <table class="results">
+            <caption class="visually-hidden">Logistic regression against a majority-class baseline, 50 test rows</caption>
+            <thead>
+              <tr><th scope="col">Metric</th><th scope="col">Logistic regression</th><th scope="col">Always &ldquo;20 or fewer&rdquo;</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Accuracy</th><td>0.900</td><td>0.820</td></tr>
+              <tr><th scope="row">Precision</th><td>1.000</td><td>0.000</td></tr>
+              <tr><th scope="row">Recall</th><td>0.444</td><td>0.000</td></tr>
+              <tr><th scope="row">F1</th><td>0.615</td><td>0.000</td></tr>
+            </tbody>
+          </table>
+          <p class="status"><span class="status-label">Read with care</span> These numbers come from 50 test rows of made-up data, so they show the method works, not how real players perform. The model raised no false alarms but caught 4 of the 9 big scoring nights. The real-data run is next.</p>
+
+          <ul class="stack" aria-label="Stack">
+            <li>Python</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>matplotlib</li><li>Jupyter</li><li>Streamlit</li>
+          </ul>
+          <div class="feature-links">
+            <a class="repo-link" href="https://github.com/samcraw1/NBA-Project/tree/claude/peaceful-archimedes-ng4zcp/nba-scoring-predictor" target="_blank" rel="noopener">View the code and notebooks on GitHub <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- Project index -->
@@ -253,6 +297,6 @@
     </div>
   </dialog>
 
-  <script src="js/main.js?v=6"></script>
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>

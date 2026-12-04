@@ -285,6 +285,11 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; color: var(--ink);
 .steps-nav .filter { min-width: 40px; }
 .steps-caption { margin: 12px 0 0; font-size: 14px; color: var(--ink-soft); }
 .steps-walk img { margin-top: 12px !important; }
+.results { border-collapse: collapse; font-size: 15px; color: var(--ink-soft); max-width: 68ch; }
+.results th, .results td { padding: 8px 20px 8px 0; border-bottom: 1px dashed var(--rule); text-align: left; }
+.results thead th { font: 600 12px/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.results td { font-family: var(--mono); }
+.results tbody th { font-weight: 600; color: var(--ink); }
 .feature-links { display: flex; flex-wrap: wrap; column-gap: 24px; }
 .dialog-links { display: flex; flex-wrap: wrap; gap: 20px; }
 .dialog-links .repo-link { margin-top: 24px; }
